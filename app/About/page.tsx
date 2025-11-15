@@ -1,74 +1,105 @@
-import React from 'react';
-import { FaUser, FaRoute, FaGraduationCap } from 'react-icons/fa';
+"use client";
+import React, { useRef } from "react";
+import { FaUser, FaCode, FaBrain, FaGraduationCap } from "react-icons/fa";
+import { motion, useInView } from "framer-motion";
 
 const About = () => {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0f0c29] via-[#302b63] to-[#24243e] py-24 px-4 sm:px-8">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-4xl md:text-5xl font-bold text-center mb-16">
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00dbde] to-[#fc00ff] animate-text">
-            About Me
-          </span>
-          <div className="mt-2 w-32 h-1 bg-gradient-to-r from-[#00dbde] to-[#fc00ff] mx-auto rounded-full"></div>
-        </h1>
+    <div
+      ref={ref}
+      className="min-h-screen w-full bg-[#0b0f19] flex flex-col items-center py-24 px-4 sm:px-8 relative overflow-hidden"
+    >
+      {/* Background Glow */}
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[#6418ff] blur-[180px] opacity-30"></div>
+      <div className="absolute bottom-0 left-10 w-[400px] h-[400px] bg-[#00eaff] blur-[180px] opacity-20"></div>
 
-        <div className="flex flex-col lg:flex-row items-center gap-12">
-         
+      {/* Heading */}
+      <h1 className="text-5xl md:text-6xl font-extrabold text-center text-white mb-16">
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00eaff] to-[#6418ff]">
+          About Me
+        </span>
+      </h1>
 
-          {/* Content Sections */}
-          <div className="flex-1 space-y-10">
-            {/* Introduction Card */}
-            <div className="bg-gradient-to-r from-[#0f0c29]/80 to-[#24243e]/80 backdrop-blur-sm p-6 rounded-xl border border-[#302b63] shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-1">
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-gradient-to-br from-[#00dbde] to-[#fc00ff] rounded-full">
-                  <FaUser className="text-white text-xl" />
-                </div>
-                <div>
-                  <h2 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#00dbde] to-[#fc00ff] mb-2">
-                    Introduction
-                  </h2>
-                  <p className="text-slate-200 leading-relaxed">
-                    Hello, I am Muhammad Taha, a Frontend Web Developer with a solid foundation in HTML, Custom CSS, Tailwind CSS, JavaScript, TypeScript, Next.js, and ShadCN. I have a basic understanding of backend development, including working with Sanity and creating efficient APIs. I enjoy building dynamic and responsive web applications, providing seamless user experiences, and continuously learning new technologies to stay updated with modern web development trends.
-                  </p>
-                </div>
-              </div>
+      {/* Cards Section */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 max-w-6xl w-full">
+        {/* Introduction */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.1, ease: "easeOut" }}
+          className="group bg-[#131b2e]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-xl hover:shadow-[0_0_30px_#00eaff55] transition-all duration-500"
+        >
+          <div className="flex items-center gap-4 mb-4">
+            <div className="p-4 bg-gradient-to-br from-[#00eaff] to-[#6418ff] rounded-full">
+              <FaUser className="text-white text-2xl" />
             </div>
-
-            {/* Journey Card */}
-            <div className="bg-gradient-to-r from-[#0f0c29]/80 to-[#24243e]/80 backdrop-blur-sm p-6 rounded-xl border border-[#302b63] shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 delay-100">
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-gradient-to-br from-[#00dbde] to-[#fc00ff] rounded-full">
-                  <FaRoute className="text-white text-xl" />
-                </div>
-                <div>
-                  <h2 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#00dbde] to-[#fc00ff] mb-2">
-                    My Journey
-                  </h2>
-                  <p className="text-slate-200 leading-relaxed">
-                    My journey in web development began with a curiosity to build something interactive on the web. Over the years, I&apos;ve learned to create efficient and scalable applications, using modern frameworks like Next.js. My goal is to build user-friendly applications while staying updated with the latest technologies and trends.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Education Card */}
-            <div className="bg-gradient-to-r from-[#0f0c29]/80 to-[#24243e]/80 backdrop-blur-sm p-6 rounded-xl border border-[#302b63] shadow-lg hover:shadow-2xl transition-all duration-500 hover:-translate-y-1 delay-200">
-              <div className="flex items-start gap-4">
-                <div className="p-3 bg-gradient-to-br from-[#00dbde] to-[#fc00ff] rounded-full">
-                  <FaGraduationCap className="text-white text-xl" />
-                </div>
-                <div>
-                  <h2 className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-[#00dbde] to-[#fc00ff] mb-2">
-                    Education
-                  </h2>
-                  <p className="text-slate-200 leading-relaxed">
-                    I completed my Matriculation in 2016 and Intermediate in 2018 from Ali Public Higher Secondary School, Bhiria Road, Sindh. I recently completed my BSc in 2024 from Khairpur University. Currently, I am preparing to study Agentic AI to deepen my knowledge in artificial intelligence.
-                  </p>
-                </div>
-              </div>
-            </div>
+            <h2 className="text-xl font-bold text-white">Introduction</h2>
           </div>
-        </div>
+          <p className="text-gray-300 leading-relaxed">
+            I am <strong>Muhammad Taha</strong>, a passionate <strong>Full Stack Developer</strong> and <strong>AI enthusiast</strong>. I specialize in building dynamic web applications, integrating **Sanity CMS**, creating **Python-based apps** with **Streamlit**, and developing **AI-powered agents and chatbots** using **Agentic AI** and **Chainlit**.
+          </p>
+        </motion.div>
+
+        {/* Skills */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.1, ease: "easeOut" }}
+          className="group bg-[#131b2e]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-xl hover:shadow-[0_0_30px_#00eaff55] transition-all duration-500"
+        >
+          <div className="flex items-center gap-4 mb-4">
+            <div className="p-4 bg-gradient-to-br from-[#00eaff] to-[#6418ff] rounded-full">
+              <FaCode className="text-white text-2xl" />
+            </div>
+            <h2 className="text-xl font-bold text-white">Skills</h2>
+          </div>
+          <ul className="text-gray-300 list-disc list-inside space-y-2">
+            <li>Frontend: HTML, CSS, Tailwind CSS, JavaScript, TypeScript, Next.js, ShadCN</li>
+            <li>Backend & APIs: Sanity CMS, Custom APIs, Node.js</li>
+            <li>Python Development: Streamlit apps, automation, data-driven solutions</li>
+            <li>AI & Agents: Agentic AI, Chainlit chatbots, autonomous AI agents</li>
+            <li>Full Stack Integration: Combining frontend + backend for seamless apps</li>
+          </ul>
+        </motion.div>
+
+        {/* AI & Goals */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.1, ease: "easeOut" }}
+          className="group bg-[#131b2e]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-xl hover:shadow-[0_0_30px_#00eaff55] transition-all duration-500"
+        >
+          <div className="flex items-center gap-4 mb-4">
+            <div className="p-4 bg-gradient-to-br from-[#00eaff] to-[#6418ff] rounded-full">
+              <FaBrain className="text-white text-2xl" />
+            </div>
+            <h2 className="text-xl font-bold text-white">AI & Goals</h2>
+          </div>
+          <p className="text-gray-300 leading-relaxed">
+            My goal is to advance in the field of **Artificial Intelligence**, focusing on developing highly capable **autonomous agents**, intelligent systems, and AI-driven solutions. I am continuously learning and exploring new technologies to create **innovative AI applications** that combine intelligence with usability. I aim to become a leading developer in **AI-powered web solutions and autonomous agents**.
+          </p>
+        </motion.div>
+
+        {/* Education */}
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 1, ease: "easeOut" }}
+          className="group bg-[#131b2e]/80 backdrop-blur-xl border border-white/10 rounded-2xl p-8 shadow-xl hover:shadow-[0_0_30px_#00eaff55] transition-all duration-500 col-span-full"
+        >
+          <div className="flex items-center gap-4 mb-4">
+            <div className="p-4 bg-gradient-to-br from-[#00eaff] to-[#6418ff] rounded-full">
+              <FaGraduationCap className="text-white text-2xl" />
+            </div>
+            <h2 className="text-xl font-bold text-white">Education & Learning</h2>
+          </div>
+          <p className="text-gray-300 leading-relaxed">
+            I have completed my <strong>BSc in 2024 from Khairpur University</strong>. Currently, I am expanding my expertise in **Artificial Intelligence** by learning advanced concepts in **Agentic AI**, AI-driven agents, and modern AI integration in web applications.
+          </p>
+        </motion.div>
       </div>
     </div>
   );

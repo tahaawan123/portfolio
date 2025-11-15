@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,150 +8,148 @@ import { motion } from "framer-motion";
 const projects = [
   {
     title: "Gym Website",
-    imageSrc: "/gym.png",
+    imageSrc: "/gympic.png",
     projectLink: "https://gym-website-flax-three.vercel.app/",
-    gradient: "from-indigo-500 to-purple-600"
+    gradient: "from-indigo-500 to-purple-600",
   },
   {
     title: "Pakistan Travel Places",
     imageSrc: "/pakistanTravel.png",
     projectLink: "https://pakistan-travel-places.vercel.app/",
-    gradient: "from-emerald-500 to-cyan-600"
+    gradient: "from-emerald-500 to-cyan-600",
   },
   {
     title: "Ecommerce Shopping Store",
     imageSrc: "/EcommerceStore.png",
     projectLink: "https://dynamic-ecommerce-seven.vercel.app/",
-    gradient: "from-amber-500 to-orange-600"
+    gradient: "from-amber-500 to-orange-600",
   },
   {
     title: "Comforty Furniture Store",
-    imageSrc: "/ComfortyWeb.png",
+    imageSrc: "/furniture.png",
     projectLink: "https://taha-api-integration-and-data-migration.vercel.app/",
-    gradient: "from-rose-500 to-pink-600"
+    gradient: "from-rose-500 to-pink-600",
   },
   {
-    title: "Fast Food",
+    title: "Fast Food Website",
     imageSrc: "/FastFoodWeb.png",
     projectLink: "https://second-hackathon-liard.vercel.app/",
-    gradient: "from-lime-500 to-green-600"
+    gradient: "from-lime-500 to-green-600",
   },
   {
     title: "Dynamic Resume Builder",
     imageSrc: "/resume.png",
     projectLink: "https://hackathon-milestone.vercel.app/",
-    gradient: "from-violet-500 to-blue-600"
+    gradient: "from-violet-500 to-blue-600",
   },
   {
-    title: "Server & Client Side Data Fetching",
-    imageSrc: "/DataFetching.png",
-    projectLink: "https://dynamic-data-fetching.vercel.app/",
-    gradient: "from-sky-500 to-teal-600"
+    title: "BMI Calculator",
+    imageSrc: "/bmi-cal.png",
+    projectLink: "https://assignment04-q32jqj78fkk8cfd8dsxpat.streamlit.app/",
+    gradient: "from-sky-500 to-teal-600",
   },
   {
-    title: "Mock Api Integrating Sanity with Next.js",
-    imageSrc: "/MockApi.png",
-    projectLink: "https://mock-api-integrating-with-sanity.vercel.app/",
-    gradient: "from-fuchsia-500 to-purple-600"
+    title: "Unit Converter",
+    imageSrc: "/unit-con.png",
+    projectLink: "https://unit-convertor-gk9yntb2brnc75ahmon92v.streamlit.app/",
+    gradient: "from-fuchsia-500 to-purple-600",
   },
   {
-    title: "Blog of Pakistan Journey",
-    imageSrc: "/BlogWeb.png",
-    projectLink: "https://blog-website-three-omega.vercel.app/",
-    gradient: "from-amber-500 to-red-600"
+    title: "Data Sweeper",
+    imageSrc: "/dataapp.png",
+    projectLink: "https://file-cleaner-app-app-eeumlsknmcqjk2sbes2bn4.streamlit.app/",
+    gradient: "from-amber-500 to-red-600",
+  },
+  {
+    title: "Secure Data App",
+    imageSrc: "/securedata.png",
+    projectLink: "https://securedataencryption-bx35srpo3kyb6rpvis2vx4.streamlit.app/",
+    gradient: "from-amber-500 to-red-600",
+  },
+  {
+    title: "Personal Library",
+    imageSrc: "/library.png",
+    projectLink:
+      "https://personallibrarymanager-niufgytsppmw8a4bjx9qpy.streamlit.app/",
+    gradient: "from-amber-500 to-red-600",
+  },
+  {
+    title: "Password Generator",
+    imageSrc: "/password-genr.png",
+    projectLink:
+      "https://passwordgenerate-cwzi2sbwpftrvqudlfjhxf.streamlit.app/",
+    gradient: "from-amber-500 to-red-600",
   },
 ];
 
 const Projects = () => {
-  const container = {
-    hidden: { opacity: 0 },
-    show: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
-    }
-  };
-
-  const item = {
-    hidden: { y: 20, opacity: 0 },
-    show: { 
-      y: 0, 
-      opacity: 1,
-      transition: { 
-        stiffness: 120 
-      }
-    }
-  };
-
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#0f0c29] via-[#302b63] to-[#24243e] py-20 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <motion.h2 
-          className="text-5xl md:text-6xl font-bold text-center mb-16"
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-        >
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00dbde] to-[#fc00ff] animate-text">
-            PROJECTS
-          </span>
-          <div className="mt-3 w-32 h-1.5 bg-gradient-to-r from-[#00dbde] to-[#fc00ff] mx-auto rounded-full"></div>
-        </motion.h2>
+    <div className="min-h-screen relative bg-[#0b0f19] py-24 px-6 sm:px-10 overflow-hidden">
+      
+      {/* Background Glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[700px] bg-[#6418ff] blur-[200px] opacity-25"></div>
+      <div className="absolute bottom-0 right-10 w-[500px] h-[500px] bg-[#00eaff] blur-[180px] opacity-20"></div>
 
-        <motion.div 
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"
-          variants={container}
-          initial="hidden"
-          animate="show"
-        >
-          {projects.map((project, index) => (
-            <motion.div
-              key={index}
-              variants={item}
-              className="group relative"
-            >
-              <Link href={project.projectLink} target="_blank" className="block h-full">
-                <div className="h-full flex flex-col bg-gradient-to-b from-gray-800/50 to-gray-900/80 backdrop-blur-sm border border-gray-700 rounded-2xl shadow-2xl overflow-hidden transition-all duration-500 group-hover:shadow-[0_10px_40px_rgba(0,219,222,0.3)] hover:border-[#00dbde]">
-                  {/* Image container with gradient overlay */}
-                  <div className="relative overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/80 z-10"></div>
-                    <div className={`absolute inset-0 bg-gradient-to-r ${project.gradient} opacity-0 group-hover:opacity-20 transition-opacity duration-500`}></div>
-                    
-                    <div className="aspect-video relative">
-                      <Image
-                        src={project.imageSrc}
-                        alt={project.title}
-                        fill
-                        className="object-cover transform transition-transform duration-500 group-hover:scale-105"
-                      />
-                    </div>
-                  </div>
-                  
-                  {/* Card footer */}
-                  <div className="p-6 flex-1 flex flex-col">
-                    <h3 className="text-xl font-bold text-white mb-3 group-hover:text-[#00dbde] transition-colors duration-300">
-                      {project.title}
-                    </h3>
-                    
-                    <div className="mt-auto pt-4 border-t border-gray-700">
-                      <button className="w-full py-3 bg-gradient-to-r from-[#00dbde] to-[#fc00ff] text-white font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-2 hover:gap-3 hover:shadow-lg hover:shadow-[#00dbde]/30">
-                        View Project
-                        <FaExternalLinkAlt className="transition-transform duration-300 group-hover:translate-x-1" />
-                      </button>
-                    </div>
-                  </div>
-                  
-                  {/* Floating gradient border */}
-                  <div className="absolute inset-0 rounded-2xl border-2 border-transparent group-hover:border-[#00dbde] transition-all duration-500 pointer-events-none z-10"></div>
-                  
-                  {/* Glow effect */}
-                  <div className="absolute inset-0 -z-10 bg-gradient-to-r from-[#00dbde] to-[#fc00ff] opacity-0 group-hover:opacity-10 blur-xl transition-all duration-500 rounded-2xl"></div>
-                </div>
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
+      {/* Page Heading */}
+      <motion.h1
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.2 }}
+        className="text-5xl md:text-6xl font-extrabold text-center text-white mb-20"
+      >
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00eaff] to-[#6418ff]">
+          Projects
+        </span>
+      </motion.h1>
+
+      {/* Projects Grid */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 max-w-7xl mx-auto">
+        {projects.map((project, index) => (
+          <motion.div
+            key={index}
+            initial={{ opacity: 0, y: 40 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, delay: index * 0.08 }}
+            viewport={{ once: true }}
+            className="group relative rounded-3xl overflow-hidden bg-[#111726]/80 border border-white/10 shadow-xl backdrop-blur-xl"
+          >
+            <Link href={project.projectLink} target="_blank">
+              <div className="relative w-full aspect-video overflow-hidden">
+                <Image
+                  src={project.imageSrc}
+                  alt={project.title}
+                  fill
+                  className="object-cover duration-700 group-hover:scale-110"
+                />
+
+                {/* Reflection Glass Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-b from-transparent to-black/60 group-hover:opacity-90 opacity-60 transition duration-500"></div>
+
+                {/* Hover Gradient */}
+                <div
+                  className={`absolute inset-0 bg-gradient-to-r ${project.gradient} opacity-0 group-hover:opacity-20 transition duration-500`}
+                ></div>
+              </div>
+
+              {/* Content */}
+              <div className="p-6">
+                <h3 className="text-xl font-bold text-white mb-3 group-hover:text-[#00eaff] transition">
+                  {project.title}
+                </h3>
+
+                <button className="w-full py-3 rounded-xl text-white font-semibold bg-gradient-to-r from-[#00eaff] to-[#6418ff] flex items-center justify-center gap-2 transition-all duration-300 hover:shadow-[0_0_25px_#00eaff50] hover:gap-3">
+                  View Project <FaExternalLinkAlt />
+                </button>
+              </div>
+
+              {/* Glow Border */}
+              <div className="absolute inset-0 rounded-3xl border border-transparent group-hover:border-[#00eaff] transition-all duration-500 pointer-events-none"></div>
+
+              {/* Outer Glow */}
+              <div className="absolute inset-0 rounded-3xl bg-gradient-to-r from-[#00eaff] to-[#6418ff] opacity-0 group-hover:opacity-10 blur-2xl transition-all duration-500"></div>
+            </Link>
+          </motion.div>
+        ))}
       </div>
     </div>
   );

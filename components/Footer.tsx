@@ -78,7 +78,7 @@ const Footer = () => {
                   Muhammad Taha
                 </h1>
                 <p className="text-gray-400 mt-2 mb-4 max-w-md">
-                  Front-end Developer creating modern, responsive web applications with cutting-edge technologies.
+                    Full Stack & AI Developer building modern, responsive web applications with Next.js, Python, and Agentic AI.
                 </p>
                 
                 <div className="flex items-center space-x-4 mt-6">
@@ -103,9 +103,9 @@ const Footer = () => {
             {/* Contact Section */}
             <div className="md:col-span-4">
               <motion.div 
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.1 }}
+                transition={{ duration: 0.2, delay: 0.1 }}
                 viewport={{ once: true }}
               >
                 <h3 className="text-xl font-semibold mb-6 border-l-4 border-red-500 pl-3">Get In Touch</h3>
@@ -187,9 +187,9 @@ const Footer = () => {
             {/* Quick Links */}
             <div className="md:col-span-4">
               <motion.div 
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: 0.2 }}
+                transition={{ duration: 0.2, delay: 0.1 }}
                 viewport={{ once: true }}
               >
                 <h3 className="text-xl font-semibold mb-6 border-l-4 border-red-500 pl-3">Quick Links</h3>
@@ -228,7 +228,7 @@ const Footer = () => {
           <motion.div 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.3 }}
+            transition={{ duration: 0.2, delay: 0.2 }}
             viewport={{ once: true }}
             className="mt-16 pt-8 border-t border-gray-800"
           >
