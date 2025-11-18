@@ -43,7 +43,7 @@ const Hero = () => {
           {/* Buttons */}
           <div className="flex flex-wrap justify-center md:justify-start gap-4 mb-6">
             <Link
-              href="/Cv/Taha Cv.pdf"
+              href="/Cv/Taha-Resume.pdf"
               target="_blank"
               className="flex items-center gap-2 bg-gradient-to-r from-red-500 to-purple-600 text-white py-3 px-6 rounded-full font-medium shadow-lg hover:scale-105 transition-transform"
             >
