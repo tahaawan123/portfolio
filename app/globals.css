@@ -29,11 +29,11 @@
     --chart-5: 27 87% 67%;
     --radius: 0.5rem}
   .dark {
-    --background: 240 10% 3.9%;
+    --background: 223 39% 7%;
     --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
+    --card: 223 39% 7%;
     --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
+    --popover: 223 39% 7%;
     --popover-foreground: 0 0% 98%;
     --primary: 0 0% 98%;
     --primary-foreground: 240 5.9% 10%;
@@ -58,6 +58,9 @@
   * {
     @apply border-border;
   }
+  html {
+  scroll-behavior: smooth;
+}
   body {
     @apply bg-background text-foreground;
   }

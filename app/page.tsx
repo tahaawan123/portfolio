@@ -4,7 +4,7 @@ import About from './About/page'
 import Contact from './Contact/page'
 import Projects from './Projects/page'
 import Skills from '@/components/Skills'
-import Services from '@/components/Service'
+import Services from './Services/page'
 function Homepage() {
   return (
     <div>
