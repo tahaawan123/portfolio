@@ -1,4 +1,5 @@
 "use client";
+import { FaTerminal, FaClipboardList } from "react-icons/fa";
 import React from "react";
 import { motion } from "framer-motion";
 import {
@@ -84,6 +85,7 @@ const categories = [
       { name: "Gemini API", icon: <FaGoogle />, color: "text-blue-500" },
       { name: "OpenAI API", icon: <SiOpenai />, color: "text-slate-900 dark:text-white" },
       { name: "Prompt Engineering", icon: <FaMagic />, color: "text-fuchsia-500" },
+      { name: "Qdrant", icon: <FaDatabase />, color: "text-rose-500" },
     ],
   },
   {
@@ -98,6 +100,8 @@ const categories = [
       { name: "Responsive Design", icon: <FaMobileAlt />, color: "text-cyan-500" },
       { name: "SEO", icon: <FaSearch />, color: "text-green-600 dark:text-green-500" },
       { name: "Performance", icon: <FaTachometerAlt />, color: "text-amber-500" },
+      { name: "Claude Code", icon: <FaTerminal />, color: "text-orange-500" },
+      { name: "Spec-Driven Development", icon: <FaClipboardList />, color: "text-cyan-600 dark:text-cyan-400" },
     ],
   },
 ];

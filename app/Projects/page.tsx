@@ -5,14 +5,14 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { FaExternalLinkAlt, FaGithub, FaArrowRight } from "react-icons/fa";
 
-type Category = "AI Projects" | "Web Apps" | "Websites";
+type Category = "AI Projects" | "Python Apps" | "Web Apps" | "Websites";
 
 type Project = {
   title: string;
   description: string;
   imageSrc: string;
   liveLink: string;
-  githubLink?: string; // apna GitHub repo link daalein, button khud dikh jayega
+  githubLink?: string;
   tags: string[];
   category: Category;
   gradient: string;
@@ -24,18 +24,26 @@ const projects: Project[] = [
   {
     title: "Physical AI & Humanoid Robotics Book",
     description:
-      "An interactive book on Physical AI and humanoid robotics with a built-in RAG chatbot that answers questions directly from the book's content.",
+      "An interactive book on Physical AI and humanoid robotics with a built-in RAG chatbot that answers questions directly from the book's content. Built spec-first with Claude Code.",
     imageSrc: "/humanoid-book.png",
     liveLink: "https://physical-ai-humanoid-robotic-book-six.vercel.app/",
-    githubLink: "https://github.com/tahaawan123/Physical_AI_humanoid_robotic_book.git",
-    tags: ["RAG Chatbot", "Gemini API", "Neon PostgreSQL"],
+    githubLink:
+      "https://github.com/tahaawan123/Physical_AI_humanoid_robotic_book",
+    tags: [
+      "Python",
+      "RAG Chatbot",
+      "Gemini API",
+      "Qdrant",
+      "FastAPI",
+      "Neon PostgreSQL",
+    ],
     category: "AI Projects",
     gradient: "from-violet-500 to-blue-600",
     featured: true,
     highlights: [
       "Ask questions and get answers grounded in the book",
-      "Vector search over the book's content",
-      "Fast, responsive reading experience",
+      "Vector search with Qdrant and a FastAPI backend",
+      "Built with spec-driven development using Claude Code",
     ],
   },
   {
@@ -44,7 +52,8 @@ const projects: Project[] = [
       "A live weather app that shows real-time conditions and forecasts for any city using a weather API.",
     imageSrc: "/weather-app.png",
     liveLink: "https://auspify-task-3-weather-forecast.vercel.app/",
-    githubLink: "https://github.com/tahaawan123/auspify-task-3-weather-forecast.git",
+    githubLink:
+      "https://github.com/tahaawan123/auspify-task-3-weather-forecast.git",
     tags: ["HTML", "CSS", "JavaScript", "Weather API"],
     category: "Web Apps",
     gradient: "from-sky-500 to-teal-600",
@@ -55,10 +64,47 @@ const projects: Project[] = [
       "An interactive quiz app with multiple-choice questions, instant feedback and a final score summary.",
     imageSrc: "/quiz-app.png",
     liveLink: "https://task-4-online-quiz-application-quiz.vercel.app/",
-    githubLink: "https://github.com/tahaawan123/task-4-Online-Quiz-Application.git",
+    githubLink:
+      "https://github.com/tahaawan123/task-4-Online-Quiz-Application.git",
     tags: ["HTML", "CSS", "JavaScript"],
     category: "Web Apps",
     gradient: "from-fuchsia-500 to-purple-600",
+  },
+  {
+    title: "Data Sweeper",
+    description:
+      "A Python app that cleans and prepares uploaded data files, saving time on manual spreadsheet work.",
+    imageSrc: "/dataapp.png",
+    liveLink:
+      "https://file-cleaner-app-app-eeumlsknmcqjk2sbes2bn4.streamlit.app/",
+    githubLink: "https://github.com/tahaawan123/file-cleaner-app-streamlit.git",
+    tags: ["Python", "Streamlit", "Data Cleaning"],
+    category: "Python Apps",
+    gradient: "from-amber-500 to-red-600",
+  },
+  {
+    title: "Secure Data App",
+    description:
+      "A Python app that encrypts and protects sensitive data, built with a simple, user-friendly interface.",
+    imageSrc: "/securedata.png",
+    liveLink:
+      "https://securedataencryption-bx35srpo3kyb6rpvis2vx4.streamlit.app/",
+    githubLink: "https://github.com/tahaawan123/secure_data_encryption.git",
+    tags: ["Python", "Streamlit", "Encryption"],
+    category: "Python Apps",
+    gradient: "from-emerald-500 to-cyan-600",
+  },
+  {
+    title: "Personal Library",
+    description:
+      "A Python app to manage your personal book collection, helping you add, organize and keep track of your books in one place.",
+    imageSrc: "/library.png",
+    liveLink:
+      "https://personallibrarymanager-niufgytsppmw8a4bjx9qpy.streamlit.app/",
+    githubLink: "https://github.com/tahaawan123/personal_library_manager.git",
+    tags: ["Python", "Streamlit"],
+    category: "Python Apps",
+    gradient: "from-violet-500 to-blue-600",
   },
   {
     title: "Ecommerce Shopping Store",
@@ -128,7 +174,13 @@ const projects: Project[] = [
   },
 ];
 
-const filters = ["All", "AI Projects", "Web Apps", "Websites"] as const;
+const filters = [
+  "All",
+  "AI Projects",
+  "Python Apps",
+  "Web Apps",
+  "Websites",
+] as const;
 type Filter = (typeof filters)[number];
 
 const ProjectCard = ({
@@ -180,7 +232,7 @@ const ProjectCard = ({
         </span>
         {featured && (
           <span className="absolute right-3 top-3 rounded-full bg-gradient-to-r from-cyan-500 to-violet-600 px-3 py-1 text-[11px] font-semibold text-white shadow-lg">
-            Featured
+            Built spec-first with Claude Code
           </span>
         )}
       </Link>
@@ -258,9 +310,7 @@ const Projects = () => {
   const [active, setActive] = useState<Filter>("All");
 
   const visible =
-    active === "All"
-      ? projects
-      : projects.filter((p) => p.category === active);
+    active === "All" ? projects : projects.filter((p) => p.category === active);
 
   const countFor = (filter: Filter) =>
     filter === "All"
@@ -350,7 +400,9 @@ const Projects = () => {
                 animate={{ opacity: 1, scale: 1 }}
                 exit={{ opacity: 0, scale: 0.95 }}
                 transition={{ duration: 0.3 }}
-                className={project.featured ? "sm:col-span-2 lg:col-span-3" : ""}
+                className={
+                  project.featured ? "sm:col-span-2 lg:col-span-3" : ""
+                }
               >
                 <ProjectCard project={project} priority={index < 3} />
               </motion.div>

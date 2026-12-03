@@ -35,6 +35,13 @@ const facts = [
 
 const whatIDo = [
   {
+    title: "Spec First",
+    description:
+      "Every project starts with a clear written spec, so the build stays focused, predictable and on schedule.",
+    icon: <FaLightbulb />,
+    gradient: "from-cyan-500 to-blue-800",
+  },
+  {
     title: "Modern Web Development",
     description:
       "I design and build fast, responsive and SEO-friendly websites and web apps using Next.js, TypeScript and Tailwind CSS.",
@@ -60,12 +67,14 @@ const whatIDo = [
 const principles = [
   {
     title: "Problem First",
-    description: "I start by understanding your goal, then choose the right solution.",
+    description:
+      "I start by understanding your goal, then choose the right solution.",
     icon: <FaLightbulb />,
   },
   {
     title: "Clean, Scalable Code",
-    description: "Readable, maintainable code that is easy to extend as you grow.",
+    description:
+      "Readable, maintainable code that is easy to extend as you grow.",
     icon: <FaCode />,
   },
   {
@@ -75,7 +84,8 @@ const principles = [
   },
   {
     title: "Always Learning",
-    description: "I keep up with new AI and web technologies to deliver modern solutions.",
+    description:
+      "I keep up with new AI and web technologies to deliver modern solutions.",
     icon: <FaSyncAlt />,
   },
 ];
@@ -146,7 +156,10 @@ const About = () => {
 
           <div className="grid items-center gap-10 lg:grid-cols-5 lg:gap-14">
             {/* Photo */}
-            <motion.div {...reveal(0.1)} className="mx-auto w-full max-w-xs lg:col-span-2 lg:max-w-sm">
+            <motion.div
+              {...reveal(0.1)}
+              className="mx-auto w-full max-w-xs lg:col-span-2 lg:max-w-sm"
+            >
               <div className="relative">
                 <div className="absolute -inset-3 rounded-3xl bg-gradient-to-br from-cyan-500 to-violet-600 opacity-30 blur-2xl" />
                 <div className="relative rounded-3xl bg-gradient-to-br from-cyan-400 via-blue-500 to-violet-600 p-1 shadow-2xl">
@@ -170,12 +183,23 @@ const About = () => {
               </h2>
               <div className="mt-4 space-y-4 text-base leading-relaxed text-slate-600 dark:text-slate-400 sm:text-lg">
                 <p>
-                 
-                   I&apos;m a Web and Agentic AI Developer who turns ideas into fast,
-                   reliable and intelligent digital products. I build modern websites with
-                   Next.js and TypeScript, and I use Python to create AI agents, RAG
-                   chatbots and custom apps that automate real work.
-                 
+                  I&apos;m a Web and Agentic AI Developer who turns ideas into
+                  fast, reliable and intelligent digital products. I build
+                  modern websites with Next.js and TypeScript, and I use Python
+                  to create AI agents, RAG chatbots and custom apps that
+                  automate real work.
+                </p>
+                <p>
+                  My approach is simple: understand the problem first, then
+                  build a clean, scalable solution that users enjoy and
+                  businesses can rely on. Whether it&apos;s a high-performing
+                  website, a customer-support chatbot or a multi-step AI agent,
+                  I focus on quality, clarity and results.
+                </p>
+                <p>
+                  I work spec-first with Claude Code, turning every feature into
+                  a clear written spec, and I review and test everything myself
+                  before it ships.
                 </p>
                 <p>
                   My approach is simple: understand the problem first, then
@@ -228,14 +252,20 @@ const About = () => {
           <SectionTitle eyebrow="Expertise" title="What I" highlight="Do" />
           <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
             {whatIDo.map((item, index) => (
-              <motion.div key={item.title} {...reveal(index * 0.1)} className="h-full">
+              <motion.div
+                key={item.title}
+                {...reveal(index * 0.1)}
+                className="h-full"
+              >
                 <div className={`${cardClass} h-full`}>
                   <div
                     className={`mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-gradient-to-br ${item.gradient} text-2xl text-white shadow-lg`}
                   >
                     {item.icon}
                   </div>
-                  <h3 className="mb-2 text-lg font-bold sm:text-xl">{item.title}</h3>
+                  <h3 className="mb-2 text-lg font-bold sm:text-xl">
+                    {item.title}
+                  </h3>
                   <p className="text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                     {item.description}
                   </p>
@@ -250,7 +280,11 @@ const About = () => {
           <SectionTitle eyebrow="Values" title="My" highlight="Approach" />
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {principles.map((item, index) => (
-              <motion.div key={item.title} {...reveal(index * 0.08)} className="h-full">
+              <motion.div
+                key={item.title}
+                {...reveal(index * 0.08)}
+                className="h-full"
+              >
                 <div className="h-full rounded-2xl border border-slate-200 bg-slate-50 p-6 dark:border-white/10 dark:bg-white/5">
                   <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-lg bg-cyan-500/10 text-lg text-cyan-600 dark:text-cyan-400">
                     {item.icon}
@@ -267,7 +301,11 @@ const About = () => {
 
         {/* ============ Education & Goals ============ */}
         <div>
-          <SectionTitle eyebrow="Journey" title="Education &" highlight="Goals" />
+          <SectionTitle
+            eyebrow="Journey"
+            title="Education &"
+            highlight="Goals"
+          />
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {/* Education timeline */}
             <motion.div {...reveal()} className={cardClass}>
@@ -275,7 +313,9 @@ const About = () => {
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-500 to-blue-600 text-lg text-white">
                   <FaGraduationCap />
                 </div>
-                <h3 className="text-lg font-bold sm:text-xl">Education & Learning</h3>
+                <h3 className="text-lg font-bold sm:text-xl">
+                  Education & Learning
+                </h3>
               </div>
 
               <ol className="relative ml-3 space-y-8 border-l border-slate-200 pl-6 dark:border-white/15">

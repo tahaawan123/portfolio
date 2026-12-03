@@ -101,25 +101,31 @@ const services = [
 
 const process = [
   {
-    step: "01",
+  step: "01",
+  title: "Discover & Spec",
+  description: "We define your goals, and I turn them into a clear written spec.",
+  icon: <FaSearch />,
+},
+  {
+    step: "02",
     title: "Discover",
     description: "We discuss your goals, users and requirements.",
     icon: <FaSearch />,
   },
   {
-    step: "02",
+    step: "03",
     title: "Design",
     description: "I plan the structure and design for your approval.",
     icon: <FaPencilRuler />,
   },
   {
-    step: "03",
+    step: "04",
     title: "Build",
     description: "Clean, tested code with regular progress updates.",
     icon: <FaCode />,
   },
   {
-    step: "04",
+    step: "05",
     title: "Launch & Support",
     description: "Deployment, handover and ongoing support.",
     icon: <FaRocket />,
